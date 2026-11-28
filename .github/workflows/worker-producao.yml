@@ -1,0 +1,22 @@
+# Dispara o worker de prazos (Pix vencido, faltas, repasses...) a cada 10 minutos.
+# Necessário quando a API roda na Vercel no plano Hobby (lá o cron só roda 1 vez por dia).
+# No plano Pro da Vercel, prefira o cron da própria Vercel (veja docs/vercel.md) e desative este.
+# Configure em Settings > Secrets and variables > Actions:
+#   API_URL_PRODUCAO = https://api.seudominio.com.br     CRON_SECRET = o mesmo valor da Vercel
+name: Worker em produção
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar /cron/worker
+        env:
+          API: ${{ secrets.API_URL_PRODUCAO }}
+          SEGREDO: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$API" ] || [ -z "$SEGREDO" ]; then echo "Segredos não configurados; nada a fazer."; exit 0; fi
+          curl -fsS --max-time 120 -H "Authorization: Bearer $SEGREDO" "$API/cron/worker"

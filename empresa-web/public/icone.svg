@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- BiKô Aí · ícone recomendado (fundo azul-noite). Grade de 1024. -->
+  <defs>
+    <radialGradient id="fundo" cx="28%" cy="14%" r="105%">
+      <stop offset="0" stop-color="#2C55C2"/>
+      <stop offset="0.5" stop-color="#16307F"/>
+      <stop offset="1" stop-color="#081447"/>
+    </radialGradient>
+    <linearGradient id="haste" gradientUnits="userSpaceOnUse" x1="372" y1="330" x2="372" y2="800">
+      <stop offset="0" stop-color="#6E9BEA"/>
+      <stop offset="1" stop-color="#2AA8C4"/>
+    </linearGradient>
+    <linearGradient id="perna" gradientUnits="userSpaceOnUse" x1="372" y1="360" x2="720" y2="800">
+      <stop offset="0" stop-color="#5BA6D9"/>
+      <stop offset="0.55" stop-color="#2FB7B0"/>
+      <stop offset="1" stop-color="#22C98C"/>
+    </linearGradient>
+    <linearGradient id="seta" gradientUnits="userSpaceOnUse" x1="512" y1="160" x2="512" y2="250">
+      <stop offset="0" stop-color="#FFDA55"/>
+      <stop offset="1" stop-color="#F7B526"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020820" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#fundo)"/>
+  <g filter="url(#sombra)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- seta (circunflexo) -->
+    <path d="M428 232 L512 174 L596 232" stroke="url(#seta)" stroke-width="58"/>
+    <!-- risco laranja sutil contornando o fim da perna de baixo -->
+    <path d="M520 560 L700 780" stroke="#FF7A1A" stroke-width="104" transform="translate(8 7)"/>
+    <!-- K -->
+    <path d="M520 560 L700 780" stroke="url(#perna)" stroke-width="104"/>
+    <path d="M372 612 L690 398" stroke="url(#perna)" stroke-width="104"/>
+    <path d="M372 368 V780" stroke="url(#haste)" stroke-width="104"/>
+  </g>
+</svg>

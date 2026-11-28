@@ -1,0 +1,24 @@
+# Segredos: NUNCA enviar para o GitHub
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+backend/*.db
+backend/uploads/
+
+# Node / Expo / Vite
+node_modules/
+dist/
+dist-web/
+.expo/
+web-build/
+*.tsbuildinfo
+
+# Sistema
+.DS_Store
+Thumbs.db

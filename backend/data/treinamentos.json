@@ -1,0 +1,61 @@
+[
+  {
+    "id": "seguranca-kit",
+    "titulo": "Segurança e seu kit",
+    "duracao_min": 2,
+    "obrigatorio": true,
+    "cartoes": [
+      {"titulo": "Vá sempre com o kit", "texto": "Use a camiseta BiKô Aí e a bota de segurança em todo bico. A bota protege contra quedas de objetos, cortes e escorregões."},
+      {"titulo": "Piso molhado e peso", "texto": "Ande devagar em piso molhado. Para levantar peso, dobre os joelhos e mantenha as costas retas. Peça ajuda acima de 20 kg."},
+      {"titulo": "Máquina só com treinamento", "texto": "Nunca use fatiador, moedor, empilhadeira ou outra máquina sem ter sido treinado. Você pode recusar sem perder nota."},
+      {"titulo": "Equipamento do local", "texto": "Se a empresa fornecer luva térmica, touca ou outro equipamento, use. Se faltar algo para sua segurança, avise o responsável."}
+    ],
+    "pergunta": "Pediram para você usar o fatiador, mas você nunca foi treinado. O que fazer?",
+    "opcoes": ["Usar com cuidado para não perder o bico", "Recusar com educação e avisar o responsável", "Pedir para um colega usar no seu lugar sem avisar"],
+    "resposta": 1
+  },
+  {
+    "id": "mandar-bem",
+    "titulo": "Como mandar bem na diária",
+    "duracao_min": 2,
+    "obrigatorio": true,
+    "cartoes": [
+      {"titulo": "Chegue 15 minutos antes", "texto": "Pontualidade conta muito na sua reputação. Saia de casa com folga."},
+      {"titulo": "Check-in no local", "texto": "Ao chegar, abra o bico no app, tire a foto da fachada e a selfie. O check-in só funciona perto do endereço da vaga."},
+      {"titulo": "Procure o responsável", "texto": "Apresente-se e mostre sua identidade digital no app. O responsável confirma sua chegada pelo celular dele."},
+      {"titulo": "Nada de combinar por fora", "texto": "Combinar trabalho fora do app tira seu seguro e sua garantia de pagamento. Tudo pelo BiKô Aí."},
+      {"titulo": "Check-out ao sair", "texto": "Faça o check-out antes de ir embora. Sem check-out, o pagamento não é liberado."}
+    ],
+    "pergunta": "Quando o seu pagamento pode ser liberado?",
+    "opcoes": ["Antes de começar o serviço", "Só depois do check-out confirmado", "Quando eu pedir no WhatsApp"],
+    "resposta": 1
+  },
+  {
+    "id": "seguro-ajuda",
+    "titulo": "Seu seguro e como pedir ajuda",
+    "duracao_min": 2,
+    "obrigatorio": true,
+    "cartoes": [
+      {"titulo": "Você está segurado", "texto": "Todo bico pago tem seguro de acidentes pessoais, do check-in ao check-out, sem custo para você."},
+      {"titulo": "Emergência? 192", "texto": "Em caso de acidente grave ou mal súbito, ligue 192 (SAMU) primeiro."},
+      {"titulo": "Depois, avise no app", "texto": "Toque em 'Preciso de ajuda', escolha o que aconteceu e descreva. A equipe do seguro é avisada na hora."},
+      {"titulo": "Assédio ou local inseguro", "texto": "Você não precisa ficar em local inseguro ou aceitar assédio. Registre no app e saia com segurança."}
+    ],
+    "pergunta": "Você se cortou feio durante o bico. Qual é a primeira coisa a fazer?",
+    "opcoes": ["Ligar 192 e depois registrar em 'Preciso de ajuda'", "Terminar o serviço e avisar no fim do dia", "Ir para casa sem avisar"],
+    "resposta": 0
+  },
+  {
+    "id": "higiene-cozinha",
+    "titulo": "Higiene na cozinha",
+    "duracao_min": 1,
+    "obrigatorio": false,
+    "cartoes": [
+      {"titulo": "Touca e sem adornos", "texto": "Use touca, tire anéis, pulseiras, relógio e brincos. Unhas curtas e sem esmalte."},
+      {"titulo": "Mãos limpas", "texto": "Lave as mãos ao chegar, depois de ir ao banheiro, de mexer no lixo ou em alimentos crus."}
+    ],
+    "pergunta": "Quando lavar as mãos na cozinha?",
+    "opcoes": ["Só ao chegar", "Ao chegar, depois do banheiro, do lixo e de alimentos crus", "Só se estiverem sujas"],
+    "resposta": 1
+  }
+]

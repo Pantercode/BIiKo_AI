@@ -1,0 +1,25 @@
+# Rotina diária da CBO (seção 18). Configure os segredos DATABASE_URL e CBO_URL no GitHub
+# (Settings > Secrets and variables > Actions). GEMINI_API_KEY é opcional (classifica profissões novas).
+name: CBO diária
+on:
+  schedule:
+    - cron: "0 6 * * *" # 03:00 em Brasília
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.sync_cbo
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          CBO_URL: ${{ secrets.CBO_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "BiKô Aí",
+    "slug": "bikoai",
+    "scheme": "bikoai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F8FF",
+    "ios": {
+      "bundleIdentifier": "br.com.bikoai.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "br.com.bikoai.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#06102E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["CAMERA", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "USE_BIOMETRIC"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O BiKô Aí usa a câmera para a selfie do cadastro, a foto do documento e as fotos do check-in."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O BiKô Aí usa sua localização para mostrar bicos perto de você e confirmar o check-in no local do serviço."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "O BiKô Aí usa o Face ID para proteger sua conta toda vez que o app abre."
+        }
+      ]
+    ]
+  }
+}

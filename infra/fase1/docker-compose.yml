@@ -1,0 +1,125 @@
+# BiKô Aí · Fase 1 (validar e vender): tudo open source num servidor (VPS) no Brasil.
+# Seção 3 do PDF "Infraestrutura em nuvem e escala".
+#
+# Uso, no servidor:
+#   cp .env.exemplo .env      (preencha)
+#   docker compose up -d --build
+#
+# Sobe: Caddy (HTTPS automático) + portal, API, worker (prazos + robôs D-1), PostgreSQL com PostGIS,
+# MinIO (fotos, padrão S3), Metabase (painéis de negócio), Uptime Kuma (avisa se cair) e backup diário.
+
+services:
+  borda:
+    build:
+      context: ../..
+      dockerfile: infra/fase1/Dockerfile.borda
+      args:
+        VITE_API_URL: https://api.${DOMINIO}
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMINIO: ${DOMINIO}
+      EMAIL_CERTIFICADO: ${EMAIL_CERTIFICADO}
+    volumes:
+      - caddy_dados:/data
+      - caddy_config:/config
+    depends_on: [api, minio, metabase, uptime]
+
+  banco:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bikoai
+      POSTGRES_USER: bikoai
+      POSTGRES_PASSWORD: ${SENHA_BANCO}
+    volumes: [banco:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bikoai"]
+      interval: 10s
+      retries: 10
+
+  api:
+    build: ../../backend
+    restart: unless-stopped
+    env_file: ../../backend/.env
+    environment: &app
+      DATABASE_URL: postgresql://bikoai:${SENHA_BANCO}@banco:5432/bikoai
+      API_URL: https://api.${DOMINIO}
+      WEB_URL: https://${DOMINIO}
+      CORS_ORIGINS: https://${DOMINIO}
+      MODO_DEV: "false"
+      AMBIENTE: producao
+      STORAGE: s3
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: https://arquivos.${DOMINIO}
+      S3_BUCKET: bikoai-privado
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY: ${MINIO_USUARIO}
+      S3_SECRET_KEY: ${MINIO_SENHA}
+    depends_on:
+      banco: { condition: service_healthy }
+      minio-preparo: { condition: service_completed_successfully }
+
+  worker:
+    build: ../../backend
+    restart: unless-stopped
+    command: python -m scripts.worker --loop
+    env_file: ../../backend/.env
+    environment: *app
+    depends_on:
+      banco: { condition: service_healthy }
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /dados --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USUARIO}
+      MINIO_ROOT_PASSWORD: ${MINIO_SENHA}
+    volumes: [arquivos:/dados]
+
+  minio-preparo: # cria o bucket privado na primeira vez
+    image: minio/mc:latest
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "until mc alias set local http://minio:9000 $${MINIO_USUARIO} $${MINIO_SENHA}; do sleep 2; done;
+      mc mb --ignore-existing local/bikoai-privado; mc anonymous set none local/bikoai-privado;
+      mc mb --ignore-existing local/bikoai-backups"
+    environment:
+      MINIO_USUARIO: ${MINIO_USUARIO}
+      MINIO_SENHA: ${MINIO_SENHA}
+
+  metabase: # painéis de negócio para você e para investidores (GMV, faltas, recontratação)
+    image: metabase/metabase:latest
+    restart: unless-stopped
+    volumes: [metabase:/metabase-data]
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+
+  uptime: # avisa quando o sistema cai
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    volumes: [uptime:/app/data]
+
+  backup: # pg_dump diário, guardado no MinIO (copie para fora do servidor também: veja o README)
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    depends_on:
+      banco: { condition: service_healthy }
+    environment:
+      PGPASSWORD: ${SENHA_BANCO}
+    volumes: [backups:/backups]
+    entrypoint: >
+      /bin/sh -c "while true; do
+      pg_dump -h banco -U bikoai -Fc bikoai > /backups/bikoai-$$(date +%F).dump &&
+      find /backups -name '*.dump' -mtime +14 -delete;
+      sleep 86400; done"
+
+volumes:
+  banco:
+  arquivos:
+  metabase:
+  uptime:
+  backups:
+  caddy_dados:
+  caddy_config:
